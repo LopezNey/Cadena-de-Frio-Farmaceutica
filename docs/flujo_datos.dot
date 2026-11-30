@@ -1,0 +1,23 @@
+digraph F {
+  rankdir=TB; fontname="Helvetica"; node [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", fillcolor="#ffffff"]; edge [fontname="Helvetica", fontsize=9];
+  label="Flujo de datos y eventos en la Pico W (main.py)"; labelloc=t; fontsize=15;
+  inicio [label="Arranque\nWi-Fi (timeout 15 s) -> NTP -> MQTT connect + subscribe\nRegistrar IRQ y Timer", fillcolor="#e8f4fd"];
+  subgraph cluster_ev { label="Manejadores de eventos (solo levantan banderas)"; style="rounded,dashed";
+    tmr [label="Timer 5 s\nflag_muestreo"]; pir [label="IRQ PIR\nflag_pir"]; btn [label="IRQ botón\nflag_boton\n(debounce 250 ms)"]; cb [label="Callback MQTT\nvalida token\n-> comando"]; }
+  loop [label="Bucle principal while True\n(sin sleep largos)", fillcolor="#fff4d6"];
+  con [label="gestionar_conexion()\n¿MQTT caído? reintento cada 10 s\n-> reenviar_cola()"];
+  chk [label="cliente.check_msg()"];
+  leer [label="leer_y_procesar()\nDHT22 + LDR"];
+  ctrl [label="ControladorCamaraFria.evaluar()\nhistéresis 2.5-7.5 °C\nOK/FRIO/CALIENTE/PUERTA/ERROR"];
+  act [label="aplicar_actuadores()\nrelé, buzzer, LED, LCD"];
+  pub [label="publicar() JSON + ts NTP", fillcolor="#eef7ee"];
+  ok [label="MQTT -> broker\n-> puente -> SQLite + ThingSpeak"];
+  cola [label="cola_mqtt.jsonl\n(Store & Forward)", shape=cylinder];
+  audit [label="auditoria.log\n(token inválido)", shape=cylinder];
+  inicio -> loop; loop -> con -> chk -> loop [style=invis];
+  loop -> con; loop -> chk; chk -> cb [style=dashed];
+  cb -> audit [label="token malo"]; cb -> ctrl [label="token ok"];
+  tmr -> leer [label="flag"]; leer -> ctrl -> act; ctrl -> pub [label="telemetría\n+ evento si cambia"];
+  pir -> pub [label="evento ACCESO"]; btn -> act [label="silenciar"]; btn -> pub [label="evento ACK"];
+  pub -> ok [label="conectado"]; pub -> cola [label="falla red"]; con -> cola [label="reenvía", dir=back];
+}

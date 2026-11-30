@@ -1,0 +1,13 @@
+# Dependencias del servidor puente (PC, Python 3.10+)
+paho-mqtt>=2.0      # Cliente MQTT: recibe telemetría y envía comandos
+requests>=2.31      # HTTP hacia la API de ThingSpeak (update y TalkBack)
+
+# El dispositivo (Pico W en Wokwi) usa módulos incluidos en el firmware MicroPython:
+#   umqtt.simple, ntptime, dht, ujson, network, machine
+# sqlite3, json, argparse y unittest vienen con Python.
+
+# Integrantes que aportaron al desarrollo:
+#   - Martín Torres     (hardware y circuito)
+#   - María González    (firmware y control)
+#   - Neishany López    (comunicación y seguridad)
+#   - Einer González    (datos, nube y entrega)

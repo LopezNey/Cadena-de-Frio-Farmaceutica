@@ -1,0 +1,66 @@
+Salidas reales de Thonny (PC) durante las pruebas del 29-30 nov 2026.
+
+=== servidor/puente.py: telemetría hacia SQLite y ThingSpeak ===
+>>> %Run puente.py
+Puente en ejecución. Ctrl+C para salir.
+Conectado al broker: Success
+Evento: RECONEXION - MQTT restablecido
+Lectura: 2.3 °C | 45.0 % | 66 lux | OK
+  -> ThingSpeak actualizado
+Lectura: 2.3 °C | 45.0 % | 66 lux | OK
+Lectura: 2.3 °C | 45.0 % | 66 lux | OK
+  -> ThingSpeak actualizado
+
+=== servidor/puente.py: comandos desde ThingSpeak TalkBack ===
+Comando enviado (thingspeak): RELE 1
+Lectura: 2.3 °C | 45.0 % | 66 lux | OK
+  -> ThingSpeak actualizado
+Evento: COMANDO - RELE 1: OK
+Lectura: 2.3 °C | 45.0 % | 66 lux | OK
+Comando enviado (thingspeak): MODO AUTO
+Lectura: 2.3 °C | 45.0 % | 66 lux | OK
+Evento: COMANDO - MODO AUTO: OK
+
+=== servidor/consultar.py: históricos en SQLite ===
+>>> %Run consultar.py
+
+=== Últimas lecturas ===
+fecha | temperatura | humedad | lux | condicion | rele | modo
+2026-11-30 00:10:13 | 2.3 | 45.0 | 66 | OK | 0 | AUTO
+2026-11-29 23:10:04 | 2.3 | 45.0 | 66 | OK | 0 | AUTO
+2026-11-29 23:09:59 | 2.3 | 45.0 | 66 | OK | 1 | MANUAL
+2026-11-29 23:09:14 | 2.3 | 45.0 | 66 | OK | 1 | MANUAL
+2026-11-29 23:09:09 | 2.3 | 45.0 | 66 | OK | 0 | MANUAL
+2026-11-29 23:08:54 | 2.3 | 45.0 | 66 | OK | 0 | MANUAL
+(extracto)
+
+=== Resumen de temperatura por hora ===
+hora | lecturas | promedio | minima | maxima
+2026-11-30 00:00 | 6 | 2.3 | 2.3 | 2.3
+2026-11-29 23:00 | 33 | 2.3 | 2.3 | 2.3
+
+=== Últimos eventos ===
+fecha | tipo | detalle
+2026-11-30 00:10:01 | RECONEXION | MQTT restablecido
+2026-11-29 23:09:59 | COMANDO | MODO AUTO: OK
+2026-11-29 23:09:38 | RECONEXION | MQTT restablecido
+2026-11-29 23:09:09 | COMANDO | RELE 1: OK
+2026-11-29 23:08:50 | COMANDO | MODO MANUAL: OK
+2026-11-29 23:08:30 | RECONEXION | MQTT restablecido
+2026-11-29 23:04:15 | INICIO | Dispositivo en linea
+(extracto)
+
+=== Últimos comandos enviados ===
+(Esta corrida se hizo antes de corregir la hora de esta tabla; aquí sale en UTC = hora de Panamá + 5)
+enviado_en | origen | cmd | valor
+2026-11-30 04:15:09 | thingspeak | MODO | AUTO
+2026-11-30 04:13:16 | thingspeak | RELE | 1
+2026-11-30 04:12:15 | thingspeak | MODO | MANUAL
+(extracto)
+
+=== tests/test_control.py ===
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK

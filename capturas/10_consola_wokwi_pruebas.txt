@@ -1,0 +1,66 @@
+Salidas reales de la consola de Wokwi (Pico W) durante las pruebas del 28-29 nov 2026.
+
+=== Arranque, conexión y primeras lecturas ===
+Iniciando sistema Camara Fria UTP...
+Conectando a Wi-Fi: Wokwi-GUEST
+Wi-Fi conectado. IP: 10.10.0.1
+Hora NTP sincronizada: (2026, 11, 29, 1, 34, 40, 6, 333)
+CLIENT_ID: utp_pico_000000_46bd1d
+MQTT conectado. Suscrito a: utp/fisc/ds8/1gs232/camarafria01/control
+EVENTO: INICIO - Dispositivo en linea
+Lectura: T=5.0 C | H=45.0 % | Luz=18 lux | OK | Compresor OFF | AUTO
+
+=== Alarma FRIO, normalización e histéresis del compresor ===
+Lectura: T=5.0 C | H=45.0 % | Luz=18 lux | OK | Compresor OFF | AUTO
+Lectura: T=-3.0 C | H=45.0 % | Luz=18 lux | FRIO | Compresor OFF | AUTO
+EVENTO: ALARMA - Condicion: FRIO
+Lectura: T=7.6 C | H=45.0 % | Luz=18 lux | OK | Compresor ON | AUTO
+EVENTO: NORMALIZADO - Condicion: OK
+
+=== Alarma CALIENTE ===
+Lectura: T=7.6 C | H=45.0 % | Luz=18 lux | OK | Compresor ON | AUTO
+Lectura: T=8.7 C | H=45.0 % | Luz=18 lux | CALIENTE | Compresor ON | AUTO
+EVENTO: ALARMA - Condicion: CALIENTE
+Lectura: T=9.7 C | H=45.0 % | Luz=18 lux | CALIENTE | Compresor ON | AUTO
+
+=== Botón ACK (silenciar alarma) ===
+Lectura: T=15.0 C | H=45.0 % | Luz=66 lux | CALIENTE | Compresor ON | AUTO
+EVENTO: ALARMA - Condicion: CALIENTE
+EVENTO: ACK_ALARMA - Alarma reconocida con boton local
+Lectura: T=10.8 C | H=45.0 % | Luz=66 lux | CALIENTE | Compresor ON | AUTO
+
+=== Alarma de puerta abierta (LDR, 3 lecturas seguidas) ===
+Lectura: T=3.3 C | H=45.0 % | Luz=951 lux | OK | Compresor OFF | AUTO
+Lectura: T=3.3 C | H=45.0 % | Luz=951 lux | OK | Compresor OFF | AUTO
+Lectura: T=3.3 C | H=45.0 % | Luz=951 lux | PUERTA | Compresor OFF | AUTO
+EVENTO: ALARMA - Condicion: PUERTA
+
+=== Sensor PIR (interrupción) ===
+Lectura: T=3.3 C | H=45.0 % | Luz=66 lux | OK | Compresor OFF | AUTO
+EVENTO: ACCESO - Movimiento detectado en la camara
+Lectura: T=3.3 C | H=45.0 % | Luz=66 lux | OK | Compresor OFF | AUTO
+
+=== Comando remoto válido (MODO MANUAL) ===
+Comando MODO MANUAL -> OK
+EVENTO: COMANDO - MODO MANUAL: OK
+
+=== Comando con token inválido (Regla #11) ===
+Lectura: T=2.3 C | H=45.0 % | Luz=66 lux | OK | Compresor OFF | MANUAL
+ACCESO DENEGADO: token inválido
+EVENTO: ACCESO_DENEGADO - cmd=RELE
+Lectura: T=2.3 C | H=45.0 % | Luz=66 lux | OK | Compresor OFF | MANUAL
+
+=== Caída real del broker y Store & Forward (Regla #13) ===
+Conexión MQTT perdida: Conexion cerrada por el broker
+Error de conexión MQTT: [Errno 110] ETIMEDOUT
+Lectura: T=2.3 C | H=45.0 % | Luz=66 lux | OK | Compresor OFF | AUTO
+Guardado en cola local (Store & Forward)
+Error de conexión MQTT: [Errno 110] ETIMEDOUT
+Lectura: T=2.3 C | H=45.0 % | Luz=66 lux | OK | Compresor OFF | AUTO
+Guardado en cola local (Store & Forward)
+Error de conexión MQTT: [Errno 110] ETIMEDOUT
+Lectura: T=2.3 C | H=45.0 % | Luz=66 lux | OK | Compresor OFF | AUTO
+Guardado en cola local (Store & Forward)
+MQTT conectado. Suscrito a: utp/fisc/ds8/1gs232/camarafria01/control
+EVENTO: RECONEXION - MQTT restablecido
+Cola reenviada: 3 | pendientes: 0

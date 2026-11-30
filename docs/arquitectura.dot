@@ -1,0 +1,33 @@
+digraph G {
+  rankdir=LR; fontname="Helvetica"; node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#ffffff"]; edge [fontname="Helvetica", fontsize=9];
+  label="Arquitectura IoT - Cadena de Frío Farmacéutica (UTP FISC DS8)"; labelloc=t; fontsize=16;
+  subgraph cluster_edge { label="Capa de percepción y control (Wokwi)"; style="rounded,filled"; fillcolor="#e8f4fd";
+    sens [label="Sensores\nDHT22 (temp/hum)\nLDR (puerta)\nPIR (acceso)\nBotón ACK"];
+    pico [label="Raspberry Pi Pico W\nMicroPython\n- Timer 5 s\n- IRQ PIR / botón\n- Control autónomo\n- Store & Forward (flash)", fillcolor="#fff4d6"];
+    act [label="Actuadores\nRelé compresor\nBuzzer PWM\nLED RGB\nLCD 16x2 I2C"];
+    sens -> pico [label="GPIO / ADC"]; pico -> act [label="GPIO / PWM / I2C"];
+  }
+  subgraph cluster_red { label="Capa de red"; style="rounded,filled"; fillcolor="#eef7ee";
+    broker [label="Broker MQTT\nbroker.hivemq.com:1883"];
+    ntp [label="Servidor NTP\n(hora atómica)"];
+  }
+  subgraph cluster_srv { label="Capa de procesamiento (PC)"; style="rounded,filled"; fillcolor="#f3eefb";
+    puente [label="puente.py\n(paho-mqtt + requests)", fillcolor="#fff4d6"];
+    db [label="SQLite\nlecturas / eventos / comandos", shape=cylinder];
+    cli [label="consultar.py\nenviar_comando.py"];
+  }
+  subgraph cluster_cloud { label="Capa de aplicación (Nube)"; style="rounded,filled"; fillcolor="#fdeeee";
+    ts [label="ThingSpeak Channel\nDashboard 8 campos"];
+    tb [label="ThingSpeak TalkBack\nCola de comandos"];
+    user [label="Operador\n(navegador)", shape=ellipse];
+  }
+  ntp -> pico [label="UDP 123", style=dashed];
+  pico -> broker [label="publish\n/telemetria /eventos"];
+  broker -> pico [label="subscribe /control\n(JSON + token)", color="#c0392b", fontcolor="#c0392b"];
+  broker -> puente [label="subscribe /#"];
+  puente -> broker [label="publish /control", color="#c0392b", fontcolor="#c0392b"];
+  puente -> db [label="INSERT"]; cli -> db [label="SELECT"];
+  puente -> ts [label="HTTPS update\ncada 20 s"];
+  tb -> puente [label="HTTPS execute\ncada 5 s", color="#c0392b", fontcolor="#c0392b"];
+  user -> ts [label="ve gráficas"]; user -> tb [label="escribe comando", color="#c0392b", fontcolor="#c0392b"];
+}
