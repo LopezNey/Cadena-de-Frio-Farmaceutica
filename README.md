@@ -5,6 +5,8 @@ Desarrollo de Software VIII: IoT y Sistemas Embebidos, Grupo 1GS-232
 
 Escenario elegido: **4. Cadena de Frío Farmacéutica y Registro de Biológicos.**
 
+Repositorio en GitHub: <https://github.com/LopezNey/Cadena-de-Frio-Farmaceutica>
+
 Simulación en Wokwi: <https://wokwi.com/projects/481448769703397377>
 
 Sistema ciberfísico que vigila una cámara fría de vacunas (rango seguro **2 °C a 8 °C**). Controla el compresor por su cuenta, avisa si alguien deja la puerta abierta o entra a la cámara, guarda todo con hora atómica (NTP) y se puede operar a distancia desde la nube.
